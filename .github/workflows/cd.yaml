@@ -30,7 +30,7 @@ jobs:
         uses: google-github-actions/deploy-cloudrun@v3
         with:
           service: blog-backend
-          image: docker.io/${{secrets.DOCKERHUB_USERNAME}}/blog-backend:latest
+          image: us-west2-docker.pkg.dev/united-bongo-389222/dockerhub-proxy/twotex187/blog-backend:latest
           region: ${{secrets.GOOGLECLOUD_REGION}}
       - name: Build and push frontend image
         uses: docker/build-push-action@v4
@@ -45,5 +45,5 @@ jobs:
         uses: google-github-actions/deploy-cloudrun@v3
         with:
           service: blog-frontend
-          image: docker.io/${{ secrets.DOCKERHUB_USERNAME }}/blog-frontend:latest
+          image: us-west2-docker.pkg.dev/united-bongo-389222/dockerhub-proxy/twotex187/blog-frontend:latest
           region: ${{secrets.GOOGLECLOUD_REGION}}
