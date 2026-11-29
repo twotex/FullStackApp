@@ -23,14 +23,14 @@ jobs:
         uses: docker/build-push-action@v4
         with: 
           context: ./backend
-          tags: ${{secrets.DOCKERHUB_USERNAME}}/blog-backend:latest
+          tags: ${{secrets.DOCKERHUB_USERNAME}}/blog-backend:${{github.sha}}
           push: true
       - id: deploy-backend
         name: Deploy backend
         uses: google-github-actions/deploy-cloudrun@v3
         with:
           service: blog-backend
-          image: us-west2-docker.pkg.dev/united-bongo-389222/dockerhub-proxy/twotex187/blog-backend:latest
+          image: us-west2-docker.pkg.dev/united-bongo-389222/dockerhub-proxy/twotex187/blog-backend:${{github.sha}}
           region: ${{secrets.GOOGLECLOUD_REGION}}
       - name: Build and push frontend image
         uses: docker/build-push-action@v4
@@ -38,12 +38,12 @@ jobs:
           context: .
           file: ./Dockerfile
           push: true
-          tags: ${{secrets.DOCKERHUB_USERNAME}}/blog-frontend:latest
+          tags: ${{secrets.DOCKERHUB_USERNAME}}/blog-frontend:${{github.sha}}
           build-args: VITE_BACKEND_URL=${{steps.deploy-backend.outputs.url}}/api/v1
       - id: deploy-frontend
         name: Deploy frontend
         uses: google-github-actions/deploy-cloudrun@v3
         with:
           service: blog-frontend
-          image: us-west2-docker.pkg.dev/united-bongo-389222/dockerhub-proxy/twotex187/blog-frontend:latest
+          image: us-west2-docker.pkg.dev/united-bongo-389222/dockerhub-proxy/twotex187/blog-frontend:${{github.sha}}
           region: ${{secrets.GOOGLECLOUD_REGION}}
